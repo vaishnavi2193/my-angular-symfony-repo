@@ -1,0 +1,56 @@
+<!-- frontend/src/app/components/user-detail/user-detail.component.html -->
+<div class="user-detail">
+  <div class="page-header">
+    <h2>User Details</h2>
+    <div class="header-actions">
+      <a routerLink="/users" class="btn btn-secondary">Back to List</a>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="user && !loading">
+    <div class="card-header">
+      <div class="user-avatar">
+        <div class="avatar-placeholder">
+          {{ user.name.charAt(0).toUpperCase() }}
+        </div>
+      </div>
+      <div class="user-info">
+        <h3>{{ user.name }}</h3>
+        <p class="user-email">{{ user.email }}</p>
+      </div>
+    </div>
+    
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>User ID</label>
+          <span class="badge">{{ user.id }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <label>Full Name</label>
+          <span>{{ user.name }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <label>Email Address</label>
+          <span>{{ user.email }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <label>Created Date</label>
+          <span>{{ user.createdAt | date:'full' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div class="action-buttons">
+        <a [routerLink]="['/users', user.id, 'edit']" class="btn btn-primary">Edit User</a>
+        <button (click)="deleteUser()" class="btn btn-danger">Delete User</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading"></div>
+</div>

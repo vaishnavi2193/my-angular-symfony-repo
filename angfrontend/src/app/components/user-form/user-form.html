@@ -1,0 +1,50 @@
+<!-- frontend/src/app/components/user-form/user-form.component.html -->
+<div class="user-form">
+  <div class="page-header">
+    <h2>{{ isEditMode ? 'Edit User' : 'Create New User' }}</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="name">Name *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            [class.is-invalid]="userForm.get('name')?.invalid && userForm.get('name')?.touched"
+            placeholder="Enter user name"
+          >
+          <div class="form-error" *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+            <div *ngIf="userForm.get('name')?.errors?.['required']">Name is required</div>
+            <div *ngIf="userForm.get('name')?.errors?.['minlength']">Name must be at least 2 characters</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            [class.is-invalid]="userForm.get('email')?.invalid && userForm.get('email')?.touched"
+            placeholder="Enter email address"
+          >
+          <div class="form-error" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+            <div *ngIf="userForm.get('email')?.errors?.['required']">Email is required</div>
+            <div *ngIf="userForm.get('email')?.errors?.['email']">Please enter a valid email</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="userForm.invalid || loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner"></span>
+            {{ isEditMode ? 'Update User' : 'Create User' }}
+          </button>
+          <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

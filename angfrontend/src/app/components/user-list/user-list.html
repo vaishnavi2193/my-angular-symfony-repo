@@ -1,0 +1,53 @@
+<!-- frontend/src/app/components/user-list/user-list.component.html -->
+<div class="user-list">
+  <div class="page-header">
+    <h2>Users</h2>
+    <a routerLink="/users/new" class="btn btn-primary">
+      <i class="icon-plus"></i>
+      Add New User
+    </a>
+  </div>
+
+  <div class="card" *ngIf="!loading">
+    <div class="card-body">
+      <div class="table-responsive" *ngIf="users.length > 0; else noUsers">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td><span class="badge">{{ user.id }}</span></td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.createdAt | date:'short' }}</td>
+              <td>
+                <div class="action-buttons">
+                  <a [routerLink]="['/users', user.id]" class="btn btn-secondary btn-sm">View</a>
+                  <a [routerLink]="['/users', user.id, 'edit']" class="btn btn-primary btn-sm">Edit</a>
+                  <button (click)="deleteUser(user.id!)" class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #noUsers>
+        <div class="empty-state">
+          <h3>No users found</h3>
+          <p>Get started by creating your first user.</p>
+          <a routerLink="/users/new" class="btn btn-primary">Create First User</a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading"></div>
+</div>
